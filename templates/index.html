@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForensikAI - Digital Forensic Framework</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:#0a0e1a;color:#e2e8f0;min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,14,26,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07);padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#3b82f6,#06b6d4);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff}
+.nav-logo-text{font-size:18px;font-weight:700;color:#f1f5f9;letter-spacing:-.3px}
+.nav-logo-text span{color:#38bdf8}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:#94a3b8;font-size:14px;font-weight:500;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:#f1f5f9}
+.nav-btn{background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;border:none;padding:9px 22px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .3s}
+.nav-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,99,235,.35)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:80px 48px 48px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(30,64,175,.25),transparent),radial-gradient(ellipse 60% 40% at 80% 60%,rgba(8,145,178,.12),transparent)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:2;max-width:620px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:#38bdf8;padding:7px 16px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.5px;margin-bottom:28px}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:#38bdf8;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.8)}}
+.hero h1{font-size:52px;font-weight:800;line-height:1.1;letter-spacing:-1.5px;margin-bottom:20px;color:#f8fafc}
+.hero h1 span{background:linear-gradient(135deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:17px;color:#94a3b8;line-height:1.7;margin-bottom:36px;max-width:520px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;border:none;padding:14px 32px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;transition:all .3s;letter-spacing:.2px}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(37,99,235,.4)}
+.btn-secondary{background:transparent;color:#94a3b8;border:1px solid rgba(255,255,255,.15);padding:14px 32px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:all .3s}
+.btn-secondary:hover{background:rgba(255,255,255,.05);color:#f1f5f9;border-color:rgba(255,255,255,.25)}
+.hero-visual{position:absolute;right:48px;top:50%;transform:translateY(-50%);width:420px;z-index:2}
+.hero-card{background:rgba(15,23,42,.85);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:24px;backdrop-filter:blur(20px)}
+.hc-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.hc-dot{width:10px;height:10px;border-radius:50%}
+.hc-dot.r{background:#ef4444}.hc-dot.y{background:#f59e0b}.hc-dot.g{background:#10b981}
+.hc-title{font-size:13px;color:#64748b;margin-left:6px;font-family:'Courier New',monospace}
+.hc-line{font-size:12px;font-family:'Courier New',monospace;margin-bottom:10px;display:flex;gap:10px}
+.hc-line .ln{color:#334155;min-width:20px}
+.hc-line .kw{color:#818cf8}
+.hc-line .fn{color:#38bdf8}
+.hc-line .str{color:#34d399}
+.hc-line .cm{color:#475569}
+.hc-line .var{color:#fbbf24}
+.hc-output{background:#020617;border-radius:10px;padding:14px;margin-top:16px}
+.out-line{font-size:11px;font-family:'Courier New',monospace;margin-bottom:6px;display:flex;gap:8px}
+.out-line .ok{color:#34d399}.out-line .info{color:#38bdf8}.out-line .warn{color:#fbbf24}.out-line .txt{color:#94a3b8}
+.stats-mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sm-card{background:rgba(30,41,59,.6);border-radius:10px;padding:12px;text-align:center}
+.sm-num{font-size:22px;font-weight:700;color:#38bdf8}
+.sm-lbl{font-size:10px;color:#475569;margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+
+/* FEATURES */
+.features{padding:80px 48px;background:rgba(0,0,0,.2)}
+.section-title{text-align:center;margin-bottom:56px}
+.section-title h2{font-size:36px;font-weight:800;color:#f1f5f9;letter-spacing:-1px;margin-bottom:12px}
+.section-title p{font-size:16px;color:#64748b}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto}
+.feat-card{background:#0f172a;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:28px;transition:all .3s}
+.feat-card:hover{border-color:rgba(56,189,248,.3);transform:translateY(-4px)}
+.feat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px}
+.fi-blue{background:rgba(37,99,235,.2)}.fi-cyan{background:rgba(8,145,178,.2)}.fi-purple{background:rgba(124,58,237,.2)}.fi-green{background:rgba(16,185,129,.2)}.fi-red{background:rgba(239,68,68,.2)}.fi-yellow{background:rgba(245,158,11,.2)}
+.feat-card h3{font-size:16px;font-weight:600;color:#f1f5f9;margin-bottom:10px}
+.feat-card p{font-size:13px;color:#64748b;line-height:1.7}
+
+/* UPLOAD SECTION */
+.upload-section{padding:80px 48px;max-width:1100px;margin:0 auto}
+.upload-section h2{font-size:32px;font-weight:800;color:#f1f5f9;letter-spacing:-1px;margin-bottom:8px}
+.upload-section>p{font-size:15px;color:#64748b;margin-bottom:40px}
+.upload-area{background:#0f172a;border:2px dashed rgba(56,189,248,.3);border-radius:20px;padding:56px;text-align:center;transition:all .3s;cursor:pointer;margin-bottom:20px}
+.upload-area:hover,.upload-area.drag{border-color:#38bdf8;background:rgba(56,189,248,.05)}
+.ua-icon{font-size:48px;margin-bottom:16px}
+.ua-title{font-size:20px;font-weight:600;color:#f1f5f9;margin-bottom:8px}
+.ua-sub{font-size:14px;color:#64748b;margin-bottom:24px}
+.ua-formats{display:inline-flex;gap:10px;margin-bottom:24px}
+.ua-fmt{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:#38bdf8;padding:4px 12px;border-radius:6px;font-size:12px;font-weight:600;font-family:'Courier New',monospace}
+.btn-choose{background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;border:none;padding:13px 30px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:all .3s}
+.btn-choose:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,.4)}
+.file-info{display:none;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);border-radius:12px;padding:16px 20px;margin-bottom:16px;display:none;align-items:center;gap:14px}
+.fi-icon{font-size:24px}
+.fi-name{font-size:14px;font-weight:600;color:#38bdf8}
+.fi-size{font-size:12px;color:#64748b}
+.btn-run{width:100%;background:linear-gradient(135deg,#065f46,#047857);color:#fff;border:none;padding:16px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s;display:none;letter-spacing:.3px}
+.btn-run:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(4,120,87,.4)}
+.btn-run:disabled{opacity:.5;cursor:not-allowed;transform:none}
+input[type=file]{display:none}
+
+/* LOADING */
+.loading-section{display:none;text-align:center;padding:60px;background:#0f172a;border-radius:20px;margin-bottom:24px}
+.scanner{width:80px;height:80px;position:relative;margin:0 auto 24px}
+.scanner-ring{width:80px;height:80px;border:3px solid rgba(56,189,248,.15);border-top:3px solid #38bdf8;border-radius:50%;animation:spin 1s linear infinite;position:absolute}
+.scanner-inner{width:56px;height:56px;border:2px solid rgba(56,189,248,.1);border-bottom:2px solid #818cf8;border-radius:50%;animation:spin .7s linear infinite reverse;position:absolute;top:12px;left:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-section h3{font-size:20px;font-weight:700;color:#f1f5f9;margin-bottom:8px}
+.loading-section p{font-size:14px;color:#64748b}
+.loading-steps{display:flex;justify-content:center;gap:32px;margin-top:28px}
+.ls{display:flex;align-items:center;gap:8px;font-size:13px;color:#334155}
+.ls.active{color:#38bdf8}
+.ls.done{color:#34d399}
+.ls-dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+
+/* RESULTS */
+.results-section{display:none}
+.res-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.res-header h2{font-size:24px;font-weight:800;color:#f1f5f9}
+.res-header p{font-size:13px;color:#64748b;margin-top:4px}
+.btn-dl{background:linear-gradient(135deg,#4c1d95,#6d28d9);color:#ddd6fe;border:none;padding:11px 24px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:all .3s}
+.btn-dl:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(109,40,217,.4)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.sr-card{background:#0f172a;border-radius:14px;padding:20px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.sr-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px}
+.sr-card.c1::after{background:linear-gradient(90deg,#3b82f6,#06b6d4)}
+.sr-card.c2::after{background:linear-gradient(90deg,#ef4444,#f97316)}
+.sr-card.c3::after{background:linear-gradient(90deg,#f59e0b,#eab308)}
+.sr-card.c4::after{background:linear-gradient(90deg,#10b981,#06b6d4)}
+.sr-num{font-size:36px;font-weight:800;margin-bottom:4px}
+.c1 .sr-num{color:#60a5fa}.c2 .sr-num{color:#f87171}.c3 .sr-num{color:#fbbf24}.c4 .sr-num{color:#34d399}
+.sr-lbl{font-size:12px;color:#475569;font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.panel{background:#0f172a;border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:22px}
+.panel-title{font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.atk-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#fca5a5;padding:7px 15px;border-radius:20px;font-size:12px;font-weight:600;margin:4px}
+.atk-dot{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:pulse 2s infinite}
+.risk-center{display:flex;flex-direction:column;align-items:center;justify-content:center;height:120px}
+.risk-pill{padding:12px 32px;border-radius:30px;font-weight:800;font-size:20px;letter-spacing:.5px}
+.risk-TINGGI{background:rgba(239,68,68,.12);color:#f87171;border:2px solid rgba(239,68,68,.4)}
+.risk-SEDANG{background:rgba(245,158,11,.12);color:#fbbf24;border:2px solid rgba(245,158,11,.4)}
+.risk-RENDAH{background:rgba(16,185,129,.12);color:#34d399;border:2px solid rgba(16,185,129,.4)}
+.risk-sub{font-size:11px;color:#475569;margin-top:10px;text-transform:uppercase;letter-spacing:.5px}
+.tl-item{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start}
+.tl-dot2{width:10px;height:10px;border-radius:50%;background:#38bdf8;margin-top:4px;flex-shrink:0;box-shadow:0 0 10px rgba(56,189,248,.5)}
+.tl-txt{font-size:13px;color:#94a3b8;line-height:1.6}
+.ioc-chip{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.18);border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:11px;color:#fca5a5;font-family:'Courier New',monospace;word-break:break-all;line-height:1.5}
+.rek-row{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start}
+.rek-n{background:linear-gradient(135deg,#1d4ed8,#0891b2);color:#bfdbfe;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.rek-t{font-size:13px;color:#94a3b8;line-height:1.6;padding-top:4px}
+.kesim-box{background:rgba(56,189,248,.04);border-left:3px solid #38bdf8;border-radius:0 10px 10px 0;padding:16px 20px;font-size:14px;color:#94a3b8;line-height:1.8}
+table{width:100%;border-collapse:collapse}
+th{background:#020617;color:#475569;padding:11px 14px;text-align:left;font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid rgba(255,255,255,.06)}
+td{padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px;color:#94a3b8;word-break:break-all}
+td.mono{font-family:'Courier New',monospace;color:#64748b;font-size:11px}
+tr:hover td{background:rgba(255,255,255,.02)}
+.err-box{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);color:#fca5a5;padding:14px 18px;border-radius:10px;font-size:13px;margin-top:12px;display:none}
+.wave{position:absolute;bottom:0;left:0;right:0;opacity:.15}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">F</div>
+    <div class="nav-logo-text">Forensik<span>AI</span></div>
+  </div>
+<div class="nav-links">
+    <a href="/" onclick="window.location.href='/'">Beranda</a>
+    <a href="/dokumentasi" onclick="window.location.href='/dokumentasi'">Dokumentasi</a>
+    <a href="/tentang" onclick="window.location.href='/tentang'">Tentang</a>
+</div>
+  <button class="nav-btn" onclick="document.querySelector('.upload-section').scrollIntoView({behavior:'smooth'})">Mulai Analisis</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="badge-dot"></span>AI-Powered Digital Forensics</div>
+    <h1>Analisis Bukti<br>Siber dengan <span>Kecerdasan Buatan</span></h1>
+    <p>Framework investigasi forensik digital yang memanfaatkan Large Language Model untuk merekonstruksi dan menganalisis bukti serangan siber secara otomatis dan akurat.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.querySelector('.upload-section').scrollIntoView({behavior:'smooth'})">Mulai Analisis Sekarang</button>
+      <button class="btn-secondary">Lihat Dokumentasi</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hc-header">
+        <div class="hc-dot r"></div><div class="hc-dot y"></div><div class="hc-dot g"></div>
+        <span class="hc-title">forensik.py</span>
+      </div>
+      <div class="hc-line"><span class="ln">1</span><span class="kw">import</span><span class="fn"> scapy</span><span class="cm">, groq, json</span></div>
+      <div class="hc-line"><span class="ln">2</span></div>
+      <div class="hc-line"><span class="ln">3</span><span class="kw">def</span><span class="fn"> baca_pcap</span><span style="color:#e2e8f0">(file):</span></div>
+      <div class="hc-line"><span class="ln">4</span><span style="color:#e2e8f0">&nbsp;&nbsp;packets = </span><span class="fn">rdpcap</span><span style="color:#e2e8f0">(file)</span></div>
+      <div class="hc-line"><span class="ln">5</span><span class="kw">&nbsp;&nbsp;for</span><span style="color:#e2e8f0"> pkt </span><span class="kw">in</span><span style="color:#e2e8f0"> packets:</span></div>
+      <div class="hc-line"><span class="ln">6</span><span class="var">&nbsp;&nbsp;&nbsp;&nbsp;artefak</span><span style="color:#e2e8f0">.append(payload)</span></div>
+      <div class="hc-output">
+        <div class="out-line"><span class="ok">[+]</span><span class="txt">Membaca file PCAP...</span></div>
+        <div class="out-line"><span class="ok">[+]</span><span class="txt">Ditemukan <span style="color:#fbbf24">39</span> artefak</span></div>
+        <div class="out-line"><span class="info">[*]</span><span class="txt">Mengirim ke LLM...</span></div>
+        <div class="out-line"><span class="ok">[+]</span><span class="txt">Analisis selesai!</span></div>
+      </div>
+      <div class="stats-mini">
+        <div class="sm-card"><div class="sm-num">39</div><div class="sm-lbl">Artefak</div></div>
+        <div class="sm-card"><div class="sm-num" style="color:#f87171">TINGGI</div><div class="sm-lbl">Risiko</div></div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,120 L0,120 Z" fill="#0f172a"/>
+  </svg>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="section-title">
+    <h2>Kemampuan Framework</h2>
+    <p>Teknologi forensik digital terdepan berbasis Large Language Model</p>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-icon fi-blue">📡</div>
+      <h3>Akuisisi Bukti PCAP</h3>
+      <p>Parsing otomatis file PCAP/PCAPNG hasil capture Wireshark untuk mengekstrak artefak digital mencurigakan.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon fi-red">🔍</div>
+      <h3>Deteksi Multi-Serangan</h3>
+      <p>Mendeteksi SQL Injection, XSS, Brute Force, dan berbagai jenis serangan siber lainnya secara otomatis.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon fi-purple">🤖</div>
+      <h3>Analisis AI Forensik</h3>
+      <p>LLM menginterpretasikan artefak dan merekonstruksi timeline kejadian serangan secara cerdas.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon fi-cyan">📊</div>
+      <h3>Dashboard Visualisasi</h3>
+      <p>Tampilan hasil analisis yang informatif dengan statistik, timeline, dan indikator kompromi (IOC).</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon fi-green">📄</div>
+      <h3>Laporan Otomatis</h3>
+      <p>Generate laporan forensik digital lengkap secara otomatis yang siap digunakan sebagai bukti ilmiah.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon fi-yellow">⚡</div>
+      <h3>Analisis Real-time</h3>
+      <p>Proses analisis cepat dengan Groq AI yang memberikan hasil dalam hitungan detik tanpa perlu training model.</p>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD -->
+<div class="upload-section">
+  <h2>Analisis Forensik Digital</h2>
+  <p>Upload file PCAP/PCAPNG hasil capture Wireshark untuk memulai investigasi</p>
+
+  <div class="upload-area" id="dropZone" onclick="document.getElementById('fileInput').click()">
+    <div class="ua-icon">📁</div>
+    <div class="ua-title">Drag & Drop atau Klik untuk Upload</div>
+    <div class="ua-sub">File hasil capture Wireshark siap dianalisis AI</div>
+    <div class="ua-formats">
+      <span class="ua-fmt">.pcap</span>
+      <span class="ua-fmt">.pcapng</span>
+    </div>
+    <button class="btn-choose" onclick="event.stopPropagation();document.getElementById('fileInput').click()">Pilih File PCAP</button>
+    <input type="file" id="fileInput" accept=".pcap,.pcapng" onchange="fileSelected(this)">
+  </div>
+
+  <div class="file-info" id="fileInfo">
+    <div class="fi-icon">📄</div>
+    <div>
+      <div class="fi-name" id="fiName"></div>
+      <div class="fi-size" id="fiSize"></div>
+    </div>
+  </div>
+
+  <div class="err-box" id="errBox"></div>
+
+  <button class="btn-run" id="runBtn" onclick="analyze()">🚀 &nbsp;Mulai Analisis Forensik dengan AI</button>
+</div>
+
+<!-- LOADING -->
+<div style="max-width:1100px;margin:0 auto;padding:0 48px">
+  <div class="loading-section" id="loadingSection">
+    <div class="scanner">
+      <div class="scanner-ring"></div>
+      <div class="scanner-inner"></div>
+    </div>
+    <h3>AI sedang menganalisis bukti digital...</h3>
+    <p>Large Language Model memproses artefak forensik dari file PCAP</p>
+    <div class="loading-steps">
+      <div class="ls done" id="ls1"><div class="ls-dot"></div>Membaca PCAP</div>
+      <div class="ls active" id="ls2"><div class="ls-dot"></div>Ekstrak Artefak</div>
+      <div class="ls" id="ls3"><div class="ls-dot"></div>Analisis LLM</div>
+      <div class="ls" id="ls4"><div class="ls-dot"></div>Generate Laporan</div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-section" id="resultsSection">
+    <div class="res-header">
+      <div>
+        <h2>Hasil Analisis Forensik</h2>
+        <p id="resTimestamp"></p>
+      </div>
+      <button class="btn-dl" onclick="downloadReport()">📥 Download Laporan</button>
+    </div>
+
+    <div class="stats-row">
+      <div class="sr-card c1"><div class="sr-num" id="sA">0</div><div class="sr-lbl">Total Artefak</div></div>
+      <div class="sr-card c2"><div class="sr-num" id="sS">0</div><div class="sr-lbl">Jenis Serangan</div></div>
+      <div class="sr-card c3"><div class="sr-num" id="sI">0</div><div class="sr-lbl">Indikator IOC</div></div>
+      <div class="sr-card c4"><div class="sr-num" id="sR">-</div><div class="sr-lbl">Tingkat Risiko</div></div>
+    </div>
+
+    <div class="row2">
+      <div class="panel">
+        <div class="panel-title">Serangan Terdeteksi</div>
+        <div id="atkList"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Tingkat Risiko</div>
+        <div class="risk-center">
+          <div id="riskPill"></div>
+          <div class="risk-sub">Berdasarkan analisis AI</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:16px">
+      <div class="panel-title">Timeline Kejadian Serangan</div>
+      <div id="tlList"></div>
+    </div>
+
+    <div class="row3">
+      <div class="panel">
+        <div class="panel-title">Indikator Kompromi (IOC)</div>
+        <div id="iocList"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Rekomendasi</div>
+        <div id="rekList"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:16px">
+      <div class="panel-title">Kesimpulan Forensik</div>
+      <div class="kesim-box" id="kesimBox"></div>
+    </div>
+
+    <div class="panel" style="margin-bottom:48px">
+      <div class="panel-title">Sample Artefak Digital</div>
+      <table>
+        <thead><tr><th>Waktu</th><th>Source IP</th><th>Dest IP</th><th>Payload Preview</th></tr></thead>
+        <tbody id="artefakBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+let curFile=null,curResult=null;
+
+const dz=document.getElementById('dropZone');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag')});
+dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');const f=e.dataTransfer.files[0];if(f)setFile(f)});
+
+function fileSelected(i){if(i.files[0])setFile(i.files[0])}
+
+function setFile(f){
+  curFile=f;
+  const fi=document.getElementById('fileInfo');
+  document.getElementById('fiName').textContent=f.name;
+  document.getElementById('fiSize').textContent=(f.size/1024).toFixed(1)+' KB';
+  fi.style.display='flex';
+  document.getElementById('runBtn').style.display='block';
+  document.getElementById('errBox').style.display='none';
+}
+
+let stepTimer;
+function animateSteps(){
+  const steps=['ls1','ls2','ls3','ls4'];
+  let i=0;
+  steps.forEach(s=>{document.getElementById(s).className='ls'});
+  document.getElementById('ls1').className='ls done';
+  stepTimer=setInterval(()=>{
+    i++;
+    if(i<steps.length){
+      document.getElementById(steps[i]).className='ls active';
+      if(i>0)document.getElementById(steps[i-1]).className='ls done';
+    }
+  },1500);
+}
+
+async function analyze(){
+  if(!curFile)return;
+  document.getElementById('loadingSection').style.display='block';
+  document.getElementById('resultsSection').style.display='none';
+  document.getElementById('runBtn').disabled=true;
+  document.getElementById('errBox').style.display='none';
+  animateSteps();
+  document.querySelector('.upload-section').scrollIntoView({behavior:'smooth'});
+
+  const fd=new FormData();
+  fd.append('file',curFile);
+  try{
+    const res=await fetch('/analyze',{method:'POST',body:fd});
+    const data=await res.json();
+    clearInterval(stepTimer);
+    if(data.error){showErr(data.error)}
+    else{curResult=data;renderResults(data)}
+  }catch(e){
+    clearInterval(stepTimer);
+    showErr('Gagal terhubung ke server. Pastikan server.py berjalan!');
+  }
+  document.getElementById('loadingSection').style.display='none';
+  document.getElementById('runBtn').disabled=false;
+}
+
+function showErr(msg){
+  const eb=document.getElementById('errBox');
+  eb.textContent='✕ '+msg;
+  eb.style.display='block';
+}
+
+function renderResults(d){
+  document.getElementById('sA').textContent=d.total_artefak||0;
+  document.getElementById('sS').textContent=(d.jenis_serangan||[]).length;
+  document.getElementById('sI').textContent=(d.ioc||[]).length;
+  document.getElementById('sR').textContent=d.tingkat_risiko||'-';
+  document.getElementById('resTimestamp').textContent='Dianalisis pada '+new Date().toLocaleString('id-ID');
+
+  document.getElementById('atkList').innerHTML=(d.jenis_serangan||[])
+    .map(s=>`<span class="atk-tag"><span class="atk-dot"></span>${s}</span>`).join('');
+
+  const risk=d.tingkat_risiko||'SEDANG';
+  document.getElementById('riskPill').innerHTML=`<div class="risk-pill risk-${risk}">${risk}</div>`;
+
+  document.getElementById('tlList').innerHTML=(d.timeline||[])
+    .map(t=>`<div class="tl-item"><div class="tl-dot2"></div><div class="tl-txt">${t}</div></div>`).join('');
+
+  document.getElementById('iocList').innerHTML=(d.ioc||[])
+    .map(i=>`<div class="ioc-chip">${i}</div>`).join('');
+
+  document.getElementById('rekList').innerHTML=(d.rekomendasi||[])
+    .map((r,i)=>`<div class="rek-row"><div class="rek-n">${i+1}</div><div class="rek-t">${r}</div></div>`).join('');
+
+  document.getElementById('kesimBox').textContent=d.kesimpulan||'-';
+
+  document.getElementById('artefakBody').innerHTML=(d.artefak||[])
+    .map(a=>`<tr><td class="mono">${a.waktu}</td><td class="mono">${a.src}</td><td class="mono">${a.dst}</td><td>${a.payload.substring(0,100)}...</td></tr>`).join('');
+
+  document.getElementById('resultsSection').style.display='block';
+  document.getElementById('resultsSection').scrollIntoView({behavior:'smooth'});
+}
+
+function downloadReport(){
+  if(!curResult)return;
+  const d=curResult;
+  const txt=`LAPORAN FORENSIK DIGITAL\nFramework Berbasis LLM\nTanggal: ${new Date().toLocaleString('id-ID')}\n${'='.repeat(60)}\n\nJENIS SERANGAN:\n${(d.jenis_serangan||[]).map(s=>'- '+s).join('\n')}\n\nTIMELINE:\n${(d.timeline||[]).map(t=>'- '+t).join('\n')}\n\nIOC:\n${(d.ioc||[]).map(i=>'- '+i).join('\n')}\n\nKESIMPULAN:\n${d.kesimpulan}\n\nREKOMENDASI:\n${(d.rekomendasi||[]).map((r,i)=>(i+1)+'. '+r).join('\n')}\n\nTINGKAT RISIKO: ${d.tingkat_risiko}\nTOTAL ARTEFAK: ${d.total_artefak}\n${'='.repeat(60)}\nLaporan dibuat otomatis oleh ForensikAI`;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+  a.download='laporan_forensik_'+Date.now()+'.txt';
+  a.click();
+}
+</script>
+</body>
+</html>

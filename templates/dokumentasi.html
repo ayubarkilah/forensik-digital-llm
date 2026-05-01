@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dokumentasi - ForensikAI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:#0a0e1a;color:#e2e8f0;min-height:100vh}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,14,26,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07);padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#3b82f6,#06b6d4);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff}
+.nav-logo-text{font-size:18px;font-weight:700;color:#f1f5f9;letter-spacing:-.3px}
+.nav-logo-text span{color:#38bdf8}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:#94a3b8;font-size:14px;font-weight:500;text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:#f1f5f9}
+.nav-btn{background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;border:none;padding:9px 22px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .3s}
+.nav-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,99,235,.35)}
+
+.page-header{padding:120px 48px 60px;background:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(30,64,175,.2),transparent);border-bottom:1px solid rgba(255,255,255,.06)}
+.page-header h1{font-size:42px;font-weight:800;color:#f1f5f9;letter-spacing:-1px;margin-bottom:12px}
+.page-header h1 span{background:linear-gradient(135deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.page-header p{font-size:16px;color:#64748b;max-width:600px;line-height:1.7}
+
+.container{max-width:1100px;margin:0 auto;padding:60px 48px}
+.doc-layout{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:start}
+
+.sidebar{position:sticky;top:84px}
+.sidebar-title{font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sidebar a{display:block;padding:8px 12px;border-radius:8px;color:#64748b;font-size:13px;font-weight:500;text-decoration:none;transition:all .2s;margin-bottom:2px;border-left:2px solid transparent}
+.sidebar a:hover{background:rgba(56,189,248,.06);color:#94a3b8;border-left-color:rgba(56,189,248,.3)}
+.sidebar a.active{background:rgba(56,189,248,.1);color:#38bdf8;border-left-color:#38bdf8}
+.sidebar-group{margin-bottom:24px}
+
+.doc-content section{margin-bottom:56px;scroll-margin-top:84px}
+.doc-content h2{font-size:24px;font-weight:700;color:#f1f5f9;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.doc-content h3{font-size:16px;font-weight:600;color:#e2e8f0;margin:24px 0 12px}
+.doc-content p{font-size:14px;color:#94a3b8;line-height:1.8;margin-bottom:14px}
+.doc-content ul{list-style:none;margin-bottom:14px}
+.doc-content ul li{font-size:14px;color:#94a3b8;padding:6px 0 6px 20px;position:relative;line-height:1.7}
+.doc-content ul li::before{content:'→';position:absolute;left:0;color:#38bdf8;font-size:12px}
+
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-blue{background:rgba(37,99,235,.15);color:#60a5fa;border:1px solid rgba(37,99,235,.25)}
+.badge-green{background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.25)}
+.badge-yellow{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.25)}
+
+.code-block{background:#020617;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:20px 24px;margin:16px 0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.8;overflow-x:auto}
+.code-block .comment{color:#475569}
+.code-block .keyword{color:#818cf8}
+.code-block .string{color:#34d399}
+.code-block .func{color:#38bdf8}
+.code-block .var{color:#fbbf24}
+.code-block .plain{color:#94a3b8}
+
+.step-card{background:#0f172a;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:20px 24px;margin-bottom:12px;display:flex;gap:16px;align-items:flex-start}
+.step-num{background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.step-body h4{font-size:14px;font-weight:600;color:#f1f5f9;margin-bottom:6px}
+.step-body p{font-size:13px;color:#64748b;line-height:1.6;margin:0}
+
+.info-box{background:rgba(56,189,248,.05);border:1px solid rgba(56,189,248,.2);border-left:3px solid #38bdf8;border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0;font-size:13px;color:#94a3b8;line-height:1.7}
+.warn-box{background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.2);border-left:3px solid #f59e0b;border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0;font-size:13px;color:#94a3b8;line-height:1.7}
+
+.feat-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.feat-item{background:#0f172a;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.feat-item h4{font-size:14px;font-weight:600;color:#f1f5f9;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.feat-item p{font-size:12px;color:#64748b;line-height:1.6;margin:0}
+
+.api-row{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.api-row:last-child{border-bottom:none}
+.api-key{font-family:'JetBrains Mono',monospace;font-size:12px;color:#38bdf8;background:rgba(56,189,248,.08);padding:3px 8px;border-radius:5px}
+.api-val{font-size:13px;color:#94a3b8;line-height:1.6}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">F</div>
+    <div class="nav-logo-text">Forensik<span>AI</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="/">Beranda</a>
+    <a href="/dokumentasi" class="active">Dokumentasi</a>
+    <a href="/tentang">Tentang</a>
+  </div>
+  <a href="/" class="nav-btn">Mulai Analisis</a>
+</nav>
+
+<div class="page-header">
+  <div style="max-width:1100px;margin:0 auto;padding:0 0px">
+    <div style="margin-bottom:12px"><span class="badge badge-blue">📖 Dokumentasi</span></div>
+    <h1>Panduan <span>ForensikAI</span></h1>
+    <p>Dokumentasi lengkap cara instalasi, penggunaan, dan referensi teknis framework forensik digital berbasis LLM.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="doc-layout">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-group">
+        <div class="sidebar-title">Memulai</div>
+        <a href="#instalasi" class="active">Instalasi</a>
+        <a href="#konfigurasi">Konfigurasi API</a>
+        <a href="#menjalankan">Menjalankan Server</a>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-title">Penggunaan</div>
+        <a href="#upload">Upload File PCAP</a>
+        <a href="#analisis">Proses Analisis</a>
+        <a href="#hasil">Membaca Hasil</a>
+        <a href="#laporan">Download Laporan</a>
+      </div>
+      <div class="sidebar-group">
+        <div class="sidebar-title">Referensi</div>
+        <a href="#format">Format Output JSON</a>
+        <a href="#serangan">Jenis Serangan</a>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="doc-content">
+
+      <section id="instalasi">
+        <h2>Instalasi</h2>
+        <p>ForensikAI membutuhkan Python 3.8+ dan beberapa library. Ikuti langkah berikut untuk memulai.</p>
+
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4>Clone atau Download Project</h4>
+            <p>Pastikan semua file project sudah ada di satu folder: <code style="color:#38bdf8;font-family:monospace">server.py</code>, <code style="color:#38bdf8;font-family:monospace">forensik.py</code>, dan folder <code style="color:#38bdf8;font-family:monospace">templates/</code></p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4>Install Dependencies</h4>
+            <p>Jalankan perintah berikut di terminal:</p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <span class="comment"># Install semua library yang dibutuhkan</span><br>
+          <span class="plain">pip install flask scapy groq</span><br><br>
+          <span class="comment"># Atau menggunakan requirements.txt</span><br>
+          <span class="plain">pip install -r requirements.txt</span>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4>Verifikasi Instalasi</h4>
+            <p>Pastikan semua library berhasil diinstall tanpa error.</p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <span class="plain">python -c </span><span class="string">"import flask, scapy, groq; print('OK')"</span>
+        </div>
+      </section>
+
+      <section id="konfigurasi">
+        <h2>Konfigurasi API</h2>
+        <p>ForensikAI menggunakan <strong style="color:#f1f5f9">Groq API</strong> sebagai engine LLM. Kamu perlu mendaftarkan akun dan mendapatkan API key gratis.</p>
+
+        <div class="info-box">
+          💡 Daftar akun Groq gratis di <strong style="color:#38bdf8">console.groq.com</strong> dan buat API key baru dari dashboard.
+        </div>
+
+        <h3>Memasukkan API Key</h3>
+        <p>Buka file <code style="color:#38bdf8;font-family:monospace">forensik.py</code> dan isi bagian API key:</p>
+
+        <div class="code-block">
+          <span class="var">GROQ_API_KEY</span> <span class="plain">= </span><span class="string">"gsk_xxxxxxxxxxxxxxxxxxxx"</span><br><br>
+          <span class="comment"># Atau bisa juga menggunakan environment variable</span><br>
+          <span class="keyword">import</span> <span class="plain">os</span><br>
+          <span class="var">GROQ_API_KEY</span> <span class="plain">= os.getenv(</span><span class="string">"GROQ_API_KEY"</span><span class="plain">)</span>
+        </div>
+
+        <div class="warn-box">
+          ⚠️ Jangan pernah share atau commit API key ke repository publik (GitHub, dll).
+        </div>
+      </section>
+
+      <section id="menjalankan">
+        <h2>Menjalankan Server</h2>
+        <p>Setelah instalasi dan konfigurasi selesai, jalankan server Flask:</p>
+
+        <div class="code-block">
+          <span class="comment"># Masuk ke folder project</span><br>
+          <span class="plain">cd FORENSIK_FRAMEWORK</span><br><br>
+          <span class="comment"># Jalankan server</span><br>
+          <span class="plain">python server.py</span>
+        </div>
+
+        <p>Buka browser dan akses <strong style="color:#38bdf8">http://localhost:5000</strong></p>
+        <p>Untuk menghentikan server, tekan <strong style="color:#f1f5f9">Ctrl + C</strong> di terminal.</p>
+      </section>
+
+      <section id="upload">
+        <h2>Upload File PCAP</h2>
+        <p>ForensikAI menerima file hasil capture jaringan dari Wireshark atau tools lain.</p>
+
+        <div class="feat-grid2">
+          <div class="feat-item">
+            <h4>📦 Format yang Didukung</h4>
+            <p>.pcap dan .pcapng (hasil export Wireshark)</p>
+          </div>
+          <div class="feat-item">
+            <h4>📏 Ukuran File</h4>
+            <p>Disarankan maksimal 50MB untuk performa optimal</p>
+          </div>
+          <div class="feat-item">
+            <h4>🌐 Jenis Traffic</h4>
+            <p>HTTP, TCP, UDP — semua jenis traffic jaringan</p>
+          </div>
+          <div class="feat-item">
+            <h4>⚡ Cara Upload</h4>
+            <p>Drag & drop langsung ke area upload atau klik tombol Pilih File</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="analisis">
+        <h2>Proses Analisis</h2>
+        <p>Setelah file diupload, ForensikAI akan memproses secara otomatis dalam 4 tahap:</p>
+
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-body"><h4>Membaca PCAP</h4><p>File dibaca menggunakan library Scapy untuk mengekstrak semua paket jaringan.</p></div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-body"><h4>Ekstrak Artefak</h4><p>Sistem mengidentifikasi payload mencurigakan, IP, port, dan pola serangan dari paket.</p></div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-body"><h4>Analisis LLM</h4><p>Artefak dikirim ke Groq AI untuk dianalisis dan diinterpretasikan secara forensik.</p></div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-body"><h4>Generate Laporan</h4><p>Hasil analisis disusun menjadi laporan terstruktur dengan timeline, IOC, dan rekomendasi.</p></div>
+        </div>
+      </section>
+
+      <section id="hasil">
+        <h2>Membaca Hasil Analisis</h2>
+        <p>Dashboard hasil analisis menampilkan beberapa bagian penting:</p>
+        <ul>
+          <li><strong style="color:#f1f5f9">Total Artefak</strong> — jumlah paket mencurigakan yang ditemukan</li>
+          <li><strong style="color:#f1f5f9">Jenis Serangan</strong> — kategori serangan yang terdeteksi (SQL Injection, XSS, dll)</li>
+          <li><strong style="color:#f1f5f9">Indikator IOC</strong> — Indicator of Compromise seperti IP, URL, atau payload berbahaya</li>
+          <li><strong style="color:#f1f5f9">Tingkat Risiko</strong> — penilaian risiko: RENDAH, SEDANG, atau TINGGI</li>
+          <li><strong style="color:#f1f5f9">Timeline</strong> — rekonstruksi kronologi kejadian serangan</li>
+          <li><strong style="color:#f1f5f9">Rekomendasi</strong> — langkah mitigasi yang disarankan AI</li>
+        </ul>
+      </section>
+
+      <section id="laporan">
+        <h2>Download Laporan</h2>
+        <p>Klik tombol <strong style="color:#818cf8">📥 Download Laporan</strong> untuk mengunduh hasil analisis dalam format teks yang siap digunakan sebagai dokumentasi forensik.</p>
+        <div class="info-box">
+          💡 Laporan berisi semua informasi: jenis serangan, timeline, IOC, kesimpulan, dan rekomendasi dengan timestamp analisis.
+        </div>
+      </section>
+
+      <section id="format">
+        <h2>Format Output JSON</h2>
+        <p>API endpoint <code style="color:#38bdf8;font-family:monospace">POST /analyze</code> mengembalikan JSON dengan struktur berikut:</p>
+
+        <div class="code-block">
+          <span class="plain">{</span><br>
+          &nbsp;&nbsp;<span class="string">"total_artefak"</span><span class="plain">: </span><span class="var">39</span><span class="plain">,</span><br>
+          &nbsp;&nbsp;<span class="string">"jenis_serangan"</span><span class="plain">: [</span><span class="string">"SQL Injection"</span><span class="plain">, </span><span class="string">"Brute Force"</span><span class="plain">],</span><br>
+          &nbsp;&nbsp;<span class="string">"tingkat_risiko"</span><span class="plain">: </span><span class="string">"TINGGI"</span><span class="plain">,</span><br>
+          &nbsp;&nbsp;<span class="string">"timeline"</span><span class="plain">: [</span><span class="string">"..."</span><span class="plain">],</span><br>
+          &nbsp;&nbsp;<span class="string">"ioc"</span><span class="plain">: [</span><span class="string">"192.168.1.100"</span><span class="plain">, </span><span class="string">"..."</span><span class="plain">],</span><br>
+          &nbsp;&nbsp;<span class="string">"rekomendasi"</span><span class="plain">: [</span><span class="string">"..."</span><span class="plain">],</span><br>
+          &nbsp;&nbsp;<span class="string">"kesimpulan"</span><span class="plain">: </span><span class="string">"..."</span><span class="plain">,</span><br>
+          &nbsp;&nbsp;<span class="string">"artefak"</span><span class="plain">: [{</span><span class="string">"waktu"</span><span class="plain">:</span><span class="string">"..."</span><span class="plain">, </span><span class="string">"src"</span><span class="plain">:</span><span class="string">"..."</span><span class="plain">, </span><span class="string">"dst"</span><span class="plain">:</span><span class="string">"..."</span><span class="plain">, </span><span class="string">"payload"</span><span class="plain">:</span><span class="string">"..."</span><span class="plain">}]</span><br>
+          <span class="plain">}</span>
+        </div>
+      </section>
+
+      <section id="serangan">
+        <h2>Jenis Serangan yang Dideteksi</h2>
+        <p>ForensikAI mampu mendeteksi berbagai jenis serangan siber secara otomatis:</p>
+
+        <div class="feat-grid2">
+          <div class="feat-item"><h4>💉 SQL Injection</h4><p>Injeksi query SQL berbahaya melalui parameter HTTP request</p></div>
+          <div class="feat-item"><h4>🔑 Brute Force</h4><p>Percobaan login berulang untuk menebak kredensial</p></div>
+          <div class="feat-item"><h4>⚡ XSS</h4><p>Cross-Site Scripting via injeksi skrip di payload HTTP</p></div>
+          <div class="feat-item"><h4>🔍 Directory Traversal</h4><p>Akses tidak sah ke file sistem melalui path manipulation</p></div>
+          <div class="feat-item"><h4>📡 Port Scanning</h4><p>Aktivitas scanning port untuk reconnaissance</p></div>
+          <div class="feat-item"><h4>🚨 Command Injection</h4><p>Eksekusi perintah sistem melalui input yang tidak divalidasi</p></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// Active sidebar link on scroll
+const sections = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.sidebar a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+  links.forEach(l => {
+    l.classList.remove('active');
+    if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+  });
+});
+links.forEach(l => l.addEventListener('click', e => {
+  e.preventDefault();
+  const target = document.querySelector(l.getAttribute('href'));
+  if (target) target.scrollIntoView({behavior:'smooth'});
+}));
+</script>
+</body>
+</html>

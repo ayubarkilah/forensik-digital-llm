@@ -1,0 +1,8 @@
+.env
+__pycache__/
+uploads/
+*.pcap
+*.pcapng
+laporan_forensik_*.txt
+*.pyc
+.vscode/

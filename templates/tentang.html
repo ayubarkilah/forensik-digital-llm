@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tentang - ForensikAI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:#0a0e1a;color:#e2e8f0;min-height:100vh}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,14,26,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07);padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#3b82f6,#06b6d4);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:#fff}
+.nav-logo-text{font-size:18px;font-weight:700;color:#f1f5f9;letter-spacing:-.3px}
+.nav-logo-text span{color:#38bdf8}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{color:#94a3b8;font-size:14px;font-weight:500;text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:#f1f5f9}
+.nav-btn{background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;border:none;padding:9px 22px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .3s}
+.nav-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,99,235,.35)}
+
+.hero{padding:120px 48px 80px;text-align:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -20%,rgba(30,64,175,.2),transparent)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:2;max-width:700px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:#38bdf8;margin-bottom:24px}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:#38bdf8;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.hero h1{font-size:46px;font-weight:800;color:#f1f5f9;letter-spacing:-1.5px;margin-bottom:16px;line-height:1.1}
+.hero h1 span{background:linear-gradient(135deg,#38bdf8,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:17px;color:#64748b;line-height:1.8;max-width:580px;margin:0 auto}
+
+.container{max-width:1000px;margin:0 auto;padding:0 48px 80px}
+
+.section{margin-bottom:64px}
+.section-label{font-size:10px;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px}
+.section h2{font-size:28px;font-weight:800;color:#f1f5f9;letter-spacing:-.5px;margin-bottom:16px}
+.section p{font-size:15px;color:#94a3b8;line-height:1.8;margin-bottom:14px}
+
+.divider{border:none;border-top:1px solid rgba(255,255,255,.06);margin:64px 0}
+
+.tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.tech-card{background:#0f172a;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;text-align:center;transition:all .3s}
+.tech-card:hover{border-color:rgba(56,189,248,.25);transform:translateY(-3px)}
+.tech-icon{font-size:32px;margin-bottom:12px}
+.tech-name{font-size:14px;font-weight:700;color:#f1f5f9;margin-bottom:4px}
+.tech-desc{font-size:12px;color:#475569;line-height:1.5}
+.tech-badge{display:inline-block;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);color:#38bdf8;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:600;font-family:'JetBrains Mono',monospace;margin-top:8px}
+
+.flow{display:flex;align-items:center;gap:0;margin-top:24px;overflow-x:auto;padding-bottom:8px}
+.flow-step{background:#0f172a;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px 20px;min-width:160px;text-align:center;flex-shrink:0}
+.flow-arrow{color:#334155;font-size:20px;padding:0 8px;flex-shrink:0}
+.flow-icon{font-size:24px;margin-bottom:8px}
+.flow-title{font-size:12px;font-weight:600;color:#f1f5f9;margin-bottom:4px}
+.flow-sub{font-size:11px;color:#475569}
+
+.mission-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.mission-card{background:#0f172a;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px}
+.mission-card h4{font-size:14px;font-weight:600;color:#f1f5f9;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.mission-card p{font-size:13px;color:#64748b;line-height:1.7;margin:0}
+
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:32px 0}
+.stat{background:#0f172a;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:24px;text-align:center}
+.stat-num{font-size:32px;font-weight:800;color:#38bdf8;margin-bottom:4px}
+.stat-lbl{font-size:11px;color:#475569;text-transform:uppercase;letter-spacing:.5px}
+
+.cta{background:linear-gradient(135deg,rgba(30,64,175,.2),rgba(8,145,178,.1));border:1px solid rgba(56,189,248,.15);border-radius:20px;padding:48px;text-align:center;margin-top:64px}
+.cta h3{font-size:28px;font-weight:800;color:#f1f5f9;margin-bottom:12px}
+.cta p{font-size:15px;color:#64748b;margin-bottom:28px}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;border:none;padding:13px 30px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .3s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,99,235,.4)}
+.btn-ghost{background:transparent;color:#94a3b8;border:1px solid rgba(255,255,255,.15);padding:13px 30px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .3s}
+.btn-ghost:hover{background:rgba(255,255,255,.05);color:#f1f5f9}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">
+    <div class="nav-logo-icon">F</div>
+    <div class="nav-logo-text">Forensik<span>AI</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="/">Beranda</a>
+    <a href="/dokumentasi">Dokumentasi</a>
+    <a href="/tentang" class="active">Tentang</a>
+  </div>
+  <a href="/" class="nav-btn">Mulai Analisis</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="badge"><span class="badge-dot"></span>Tentang Project</div>
+    <h1>Framework Forensik<br>Digital <span>Berbasis AI</span></h1>
+    <p>ForensikAI adalah framework investigasi siber yang memanfaatkan Large Language Model untuk mengotomatisasi proses analisis bukti digital secara cerdas dan akurat.</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TENTANG -->
+  <div class="section">
+    <div class="section-label">Tentang Project</div>
+    <h2>Apa itu ForensikAI?</h2>
+    <p>ForensikAI adalah sebuah framework forensik digital yang dirancang untuk membantu investigator keamanan siber dalam menganalisis file PCAP (Packet Capture) hasil tangkapan jaringan. Dengan memanfaatkan kecerdasan buatan melalui Groq LLM, framework ini mampu mengidentifikasi pola serangan, merekonstruksi timeline kejadian, dan menghasilkan laporan forensik secara otomatis.</p>
+    <p>Project ini dikembangkan sebagai solusi untuk mempercepat proses investigasi digital yang biasanya memerlukan keahlian teknis tinggi dan waktu yang lama. Dengan ForensikAI, proses analisis yang biasanya memakan waktu berjam-jam dapat diselesaikan dalam hitungan menit.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- STATS -->
+  <div class="stat-row">
+    <div class="stat"><div class="stat-num">6+</div><div class="stat-lbl">Jenis Serangan Dideteksi</div></div>
+    <div class="stat"><div class="stat-num" style="color:#818cf8">LLM</div><div class="stat-lbl">Powered by Groq AI</div></div>
+    <div class="stat"><div class="stat-num" style="color:#34d399">100%</div><div class="stat-lbl">Open Framework</div></div>
+    <div class="stat"><div class="stat-num" style="color:#fbbf24">⚡</div><div class="stat-lbl">Analisis Real-time</div></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- TEKNOLOGI -->
+  <div class="section">
+    <div class="section-label">Teknologi</div>
+    <h2>Stack Teknologi</h2>
+    <p>ForensikAI dibangun menggunakan teknologi modern yang handal dan mudah digunakan.</p>
+
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-icon">🐍</div>
+        <div class="tech-name">Python</div>
+        <div class="tech-desc">Bahasa utama untuk backend processing dan analisis paket jaringan</div>
+        <div class="tech-badge">v3.8+</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🌐</div>
+        <div class="tech-name">Flask</div>
+        <div class="tech-desc">Web framework ringan untuk serve API dan antarmuka pengguna</div>
+        <div class="tech-badge">REST API</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">📡</div>
+        <div class="tech-name">Scapy</div>
+        <div class="tech-desc">Library Python untuk parsing dan analisis paket jaringan dari file PCAP</div>
+        <div class="tech-badge">PCAP Parser</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🤖</div>
+        <div class="tech-name">Groq AI</div>
+        <div class="tech-desc">LLM engine berkecepatan tinggi untuk analisis forensik berbasis AI</div>
+        <div class="tech-badge">LLM API</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🎨</div>
+        <div class="tech-name">HTML/CSS/JS</div>
+        <div class="tech-desc">Frontend modern dengan desain dark mode yang responsif</div>
+        <div class="tech-badge">Vanilla</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🔒</div>
+        <div class="tech-name">Wireshark</div>
+        <div class="tech-desc">Tool capture jaringan yang menghasilkan file PCAP sebagai input</div>
+        <div class="tech-badge">.pcap / .pcapng</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ALUR KERJA -->
+  <div class="section">
+    <div class="section-label">Alur Kerja</div>
+    <h2>Bagaimana Cara Kerjanya?</h2>
+    <p>ForensikAI bekerja dalam pipeline yang sederhana namun powerful:</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-icon">📁</div>
+        <div class="flow-title">Upload PCAP</div>
+        <div class="flow-sub">File capture jaringan</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">🔬</div>
+        <div class="flow-title">Parse Paket</div>
+        <div class="flow-sub">Scapy ekstrak payload</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">🤖</div>
+        <div class="flow-title">Analisis AI</div>
+        <div class="flow-sub">Groq LLM interpretasi</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">📊</div>
+        <div class="flow-title">Dashboard</div>
+        <div class="flow-sub">Visualisasi hasil</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">📄</div>
+        <div class="flow-title">Laporan</div>
+        <div class="flow-sub">Download otomatis</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- MISI -->
+  <div class="section">
+    <div class="section-label">Misi & Tujuan</div>
+    <h2>Mengapa ForensikAI Dibuat?</h2>
+    <p>Framework ini lahir dari kebutuhan akan tools forensik digital yang lebih aksesibel dan otomatis, terutama di lingkungan akademik dan penelitian keamanan siber.</p>
+
+    <div class="mission-grid">
+      <div class="mission-card">
+        <h4>🎯 Otomatisasi Analisis</h4>
+        <p>Mengurangi waktu analisis manual yang memakan waktu dengan mengotomatisasi ekstraksi dan interpretasi artefak digital.</p>
+      </div>
+      <div class="mission-card">
+        <h4>📚 Edukasi Forensik</h4>
+        <p>Membantu mahasiswa dan peneliti keamanan siber memahami pola serangan melalui visualisasi yang mudah dipahami.</p>
+      </div>
+      <div class="mission-card">
+        <h4>🔍 Deteksi Akurat</h4>
+        <p>Memanfaatkan kemampuan LLM untuk mendeteksi pola serangan yang kompleks dan memberikan konteks forensik yang mendalam.</p>
+      </div>
+      <div class="mission-card">
+        <h4>📋 Dokumentasi Ilmiah</h4>
+        <p>Menghasilkan laporan forensik terstruktur yang dapat digunakan sebagai bukti ilmiah dalam investigasi keamanan.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h3>Siap Mencoba ForensikAI?</h3>
+    <p>Upload file PCAP kamu dan biarkan AI menganalisis bukti digital secara otomatis</p>
+    <div class="cta-btns">
+      <a href="/" class="btn-primary">🚀 Mulai Analisis Sekarang</a>
+      <a href="/dokumentasi" class="btn-ghost">📖 Baca Dokumentasi</a>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
